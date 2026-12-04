@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Mormors cookies"
+config/name="Stille Byen"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
