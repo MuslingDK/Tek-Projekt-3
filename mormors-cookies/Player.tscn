@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0rwas"]
 size = Vector2(654, 465)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=729993420]
+[node name="Player" type="CharacterBody2D" unique_id=729993420]
 position = Vector2(9, 1)
 script = ExtResource("1_kpjcp")
 

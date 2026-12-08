@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://ce5trer4sjwo7"]
+
+[ext_resource type="Script" uid="uid://bl1bloj4mf0q6" path="res://main mormor.gd" id="1_furgl"]
+[ext_resource type="PackedScene" uid="uid://bfojf2tq8pcup" path="res://Mormor.tscn" id="2_i472q"]
+[ext_resource type="PackedScene" uid="uid://dm6s1o63gjuqm" path="res://Cookie.tscn" id="3_5ff0f"]
+[ext_resource type="PackedScene" uid="uid://cqyvt3aprapnb" path="res://Player.tscn" id="4_6jbpm"]
+
+[node name="Node2D" type="Node2D" unique_id=1366627183]
+position = Vector2(0, -2)
+script = ExtResource("1_furgl")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=649953657]
+
+[node name="Label" type="Label" parent="UI" unique_id=1850285431]
+anchors_preset = -1
+anchor_left = -0.017
+anchor_top = -0.34
+anchor_right = -0.017
+anchor_bottom = -0.34
+offset_left = -128.23999
+offset_top = -24.199997
+offset_right = 128.76001
+offset_bottom = 24.800003
+metadata/_edit_use_anchors_ = true
+
+[node name="Mormor" parent="." unique_id=739415541 instance=ExtResource("2_i472q")]
+position = Vector2(242, -106)
+
+[node name="Cookie" parent="." unique_id=1252790874 instance=ExtResource("3_5ff0f")]
+position = Vector2(236, -65.99999)
+scale = Vector2(0.4, 0.4)
+
+[node name="Cookie2" parent="." unique_id=696136515 instance=ExtResource("3_5ff0f")]
+position = Vector2(322, -34)
+scale = Vector2(0.4, 0.4)
+
+[node name="Cookie3" parent="." unique_id=1681348575 instance=ExtResource("3_5ff0f")]
+position = Vector2(243, 48)
+scale = Vector2(0.4, 0.4)
+
+[node name="Cookie4" parent="." unique_id=146305357 instance=ExtResource("3_5ff0f")]
+position = Vector2(338, 53)
+scale = Vector2(0.4, 0.4)
+
+[node name="Player" parent="." unique_id=729993420 instance=ExtResource("4_6jbpm")]
+position = Vector2(-511, -18)
+scale = Vector2(0.4, 0.4)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=112629643]
