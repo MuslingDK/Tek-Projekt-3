@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ce5trer4sjwo7"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_a6x2w"]
+distance = -82.0
+
+[node name="Node2D" type="Node2D" unique_id=1366627183]
+position = Vector2(0, -2)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=649953657]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1850285431]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1178686954]
+shape = SubResource("WorldBoundaryShape2D_a6x2w")

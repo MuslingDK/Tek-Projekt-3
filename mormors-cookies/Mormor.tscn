@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bfojf2tq8pcup"]
+
+[node name="Node2D" type="Node2D" unique_id=739415541]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1061533991]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=548491287]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1567495856]
+
+[node name="Timer" type="Timer" parent="." unique_id=794041321]
