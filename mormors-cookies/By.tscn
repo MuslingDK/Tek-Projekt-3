@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c4xutv6cpuwkq"]
+
+[ext_resource type="Texture2D" path="res://icon.svg" id="1_fqqd5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ueind"]
+size = Vector2(127, 122)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ueind"]
+distance = -185.0
+
+[node name="Node2D" type="Node2D" unique_id=1426902032]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1878855327]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=1956577082]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=831427799]
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=1166357630]
+texture = ExtResource("1_fqqd5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1327562846]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_ueind")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=995043254]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1084855438]
+shape = SubResource("WorldBoundaryShape2D_ueind")

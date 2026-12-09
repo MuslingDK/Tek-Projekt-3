@@ -4,7 +4,7 @@ var total := 0
 var score := 0
 
 func _ready():
-	var cookies = get_tree().get_nodes_in_group("cookies")
+	var cookies = get_tree().get_nodes_in_group("Cookies")
 	total = cookies.size()
 	for c in cookies:
 		c.collected.connect(_on_cookie_collected)

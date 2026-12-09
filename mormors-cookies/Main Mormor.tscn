@@ -26,20 +26,20 @@ metadata/_edit_use_anchors_ = true
 [node name="Mormor" parent="." unique_id=739415541 instance=ExtResource("2_i472q")]
 position = Vector2(242, -106)
 
-[node name="Cookie" parent="." unique_id=1252790874 instance=ExtResource("3_5ff0f")]
-position = Vector2(236, -65.99999)
+[node name="Cookie" parent="." unique_id=1252790874 groups=["Cookies"] instance=ExtResource("3_5ff0f")]
+position = Vector2(236, -66)
 scale = Vector2(0.4, 0.4)
 
-[node name="Cookie2" parent="." unique_id=696136515 instance=ExtResource("3_5ff0f")]
-position = Vector2(322, -34)
+[node name="Cookie2" parent="." unique_id=696136515 groups=["Cookies"] instance=ExtResource("3_5ff0f")]
+position = Vector2(322, -34.000008)
 scale = Vector2(0.4, 0.4)
 
-[node name="Cookie3" parent="." unique_id=1681348575 instance=ExtResource("3_5ff0f")]
-position = Vector2(243, 48)
+[node name="Cookie3" parent="." unique_id=1681348575 groups=["Cookies"] instance=ExtResource("3_5ff0f")]
+position = Vector2(243, 47.999992)
 scale = Vector2(0.4, 0.4)
 
-[node name="Cookie4" parent="." unique_id=146305357 instance=ExtResource("3_5ff0f")]
-position = Vector2(338, 53)
+[node name="Cookie4" parent="." unique_id=146305357 groups=["Cookies"] instance=ExtResource("3_5ff0f")]
+position = Vector2(338, 52.999992)
 scale = Vector2(0.4, 0.4)
 
 [node name="Player" parent="." unique_id=729993420 instance=ExtResource("4_6jbpm")]
