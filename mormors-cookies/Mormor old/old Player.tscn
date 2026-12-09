@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cqyvt3aprapnb"]
 
-[ext_resource type="Script" uid="uid://7h7jcm3hxjv1" path="res://player.gd" id="1_kpjcp"]
+[ext_resource type="Script" uid="uid://xtx71qcsodo4" path="res://Mormor old/old player.gd" id="1_kpjcp"]
 [ext_resource type="Texture2D" uid="uid://dmwppih8uefr7" path="res://Textures/Linus.png" id="1_xhfnw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0rwas"]

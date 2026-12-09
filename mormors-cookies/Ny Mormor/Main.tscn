@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://boxjljqbsn7sp"]
+
+[ext_resource type="PackedScene" uid="uid://clmimts7bhgsl" path="res://Ny Mormor/Cookie.tscn" id="1_4dnae"]
+[ext_resource type="Script" uid="uid://moyqsdj7j7wc" path="res://Ny Mormor/main.gd" id="1_b50wp"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_a6x2w"]
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_pnlwv"]
+font_size = 24
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=246357167]
+script = ExtResource("1_b50wp")
+
+[node name="Cookies" type="Label" parent="." unique_id=1889764229]
+offset_left = 385.0
+offset_top = 77.0
+offset_right = 676.0
+offset_bottom = 119.0
+label_settings = SubResource("LabelSettings_a6x2w")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Lives" type="Label" parent="." unique_id=1809653888]
+offset_left = 765.0
+offset_top = 80.0
+offset_right = 1071.0
+offset_bottom = 121.0
+label_settings = SubResource("LabelSettings_pnlwv")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Mat" type="Label" parent="." unique_id=391780703]
+offset_left = 494.0
+offset_top = 204.0
+offset_right = 802.0
+offset_bottom = 250.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton" parent="." unique_id=588945386 instance=ExtResource("1_4dnae")]
+offset_left = 128.0
+offset_top = 353.0
+offset_right = 360.0
+offset_bottom = 602.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" parent="TextureButton" index="0" unique_id=894517678]
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton2" parent="." unique_id=445708621 instance=ExtResource("1_4dnae")]
+offset_left = 548.0
+offset_top = 349.0
+offset_right = 780.0
+offset_bottom = 598.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" parent="TextureButton2" index="0" unique_id=894517678]
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton3" parent="." unique_id=1156943741 instance=ExtResource("1_4dnae")]
+offset_left = 951.0
+offset_top = 361.0
+offset_right = 1183.0
+offset_bottom = 610.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" parent="TextureButton3" index="0" unique_id=894517678]
+metadata/_edit_use_anchors_ = true
+
+[editable path="TextureButton"]
+[editable path="TextureButton2"]
+[editable path="TextureButton3"]

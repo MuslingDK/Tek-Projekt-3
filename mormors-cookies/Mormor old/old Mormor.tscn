@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bfojf2tq8pcup"]
 
-[ext_resource type="Script" uid="uid://c2jpab3m2hgwi" path="res://mormor.gd" id="1_qn4m3"]
+[ext_resource type="Script" uid="uid://c2jpab3m2hgwi" path="res://Mormor old/old mormor.gd" id="1_qn4m3"]
 [ext_resource type="Texture2D" uid="uid://crqbtjqhh6rsc" path="res://Textures/GammelDame.png" id="2_dnic5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t68xm"]
