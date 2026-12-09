@@ -9,65 +9,144 @@ font_size = 30
 [sub_resource type="LabelSettings" id="LabelSettings_pnlwv"]
 font_size = 24
 
+[sub_resource type="LabelSettings" id="LabelSettings_uopfm"]
+font_size = 40
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=246357167]
 script = ExtResource("1_b50wp")
 
 [node name="Cookies" type="Label" parent="." unique_id=1889764229]
-offset_left = 385.0
-offset_top = 77.0
-offset_right = 676.0
-offset_bottom = 119.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -306.0
+offset_top = -247.0
+offset_right = -15.0
+offset_bottom = -205.0
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_a6x2w")
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="Lives" type="Label" parent="." unique_id=1809653888]
-offset_left = 765.0
-offset_top = 80.0
-offset_right = 1071.0
-offset_bottom = 121.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 46.0
+offset_top = -243.0
+offset_right = 352.0
+offset_bottom = -202.0
+grow_horizontal = 2
+grow_vertical = 2
 label_settings = SubResource("LabelSettings_pnlwv")
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="Mat" type="Label" parent="." unique_id=391780703]
-offset_left = 494.0
-offset_top = 204.0
-offset_right = 802.0
-offset_bottom = 250.0
-metadata/_edit_use_anchors_ = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -154.0
+offset_top = -90.0
+offset_right = 154.0
+offset_bottom = -35.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_uopfm")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TextureButton" parent="." unique_id=588945386 instance=ExtResource("1_4dnae")]
-offset_left = 128.0
-offset_top = 353.0
-offset_right = 360.0
-offset_bottom = 602.0
-metadata/_edit_use_anchors_ = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -482.0
+offset_top = -17.0
+offset_right = -250.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Label" parent="TextureButton" index="0" unique_id=894517678]
-metadata/_edit_use_anchors_ = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -407.0
+offset_top = 54.0
+offset_right = -330.0
+offset_bottom = 138.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="TextureButton2" parent="." unique_id=445708621 instance=ExtResource("1_4dnae")]
-offset_left = 548.0
-offset_top = 349.0
-offset_right = 780.0
-offset_bottom = 598.0
-metadata/_edit_use_anchors_ = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -102.0
+offset_top = -17.0
+offset_right = 130.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Label" parent="TextureButton2" index="0" unique_id=894517678]
-metadata/_edit_use_anchors_ = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.0
+offset_top = 69.0
+offset_right = 36.0
+offset_bottom = 153.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="TextureButton3" parent="." unique_id=1156943741 instance=ExtResource("1_4dnae")]
-offset_left = 951.0
-offset_top = 361.0
-offset_right = 1183.0
-offset_bottom = 610.0
-metadata/_edit_use_anchors_ = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 289.0
+offset_top = -8.0
+offset_right = 521.0
+offset_bottom = 241.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Label" parent="TextureButton3" index="0" unique_id=894517678]
-metadata/_edit_use_anchors_ = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 365.0
+offset_top = 74.0
+offset_right = 442.0
+offset_bottom = 158.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="TextureButton2" to="." method="_on_texture_button_2_pressed"]
+[connection signal="pressed" from="TextureButton3" to="." method="_on_texture_button_3_pressed"]
 
 [editable path="TextureButton"]
 [editable path="TextureButton2"]
