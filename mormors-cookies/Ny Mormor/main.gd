@@ -1,97 +1,104 @@
 extends CanvasLayer
 
-signal pressed
-
 var score = 0
-var totalScore = 5
+var total_score = 5
 var lives = 3
-var totalLives = 3
+var total_lives = 3
+var right_button = 0
 
+@onready var buttons = [
+	$Button,
+	$Button2,
+	$Button3
+]
 
-@onready var buttons = [$TextureButton/Label,$TextureButton2/Label,$TextureButton3/Label]
 
 func _ready():
-	_update_ui()
-
-func _on_wrong_cookie():
-	$Mat.text = "Forkert valg!"
-	lives -= 1
-	await get_tree().create_timer(2).timeout
-
-func _on_right_cookie():
-	$Mat.text = "Rigtig valg!"
-	score += 1
-	await get_tree().create_timer(2).timeout
-
-func _update_ui():
-	$Cookies.text = "Cookies: %d /  %d" % [score, totalScore]
-	$Lives.text = "Liv: %d / %d" % [lives, totalLives]
+	update_ui()
+	new_question()
 
 
-var hasExecuted = false
-var rightButton = 0
-func _process(delta: float) -> void:
-	if hasExecuted: return
-	
-	_update_ui()
-	
-	if score == totalScore:
-		$Mat.text = "Du vandt!!"
-		await get_tree().create_timer(5).timeout
-		get_tree().reload_current_scene()
-	
-	if lives <= 0:
-		$Mat.text = "Du tabte!"
-		await get_tree().create_timer(5).timeout
-		get_tree().reload_current_scene()
-	
-	var tal1 = randi() % 10 + 1
-	var tal2 = randi() % 10 + 1
-	var tegn = randi() % 2
-	var resultat = 0
-	rightButton = randi() % 3
-	
-	
-	if tegn == 1:
+func update_ui():
+	$Cookies.text = "Cookies: %d / %d" % [score, total_score]
+	$Lives.text = "Liv: %d / %d" % [lives, total_lives]
+
+
+func new_question():
+	var tal1 = randi_range(1, 10)
+	var tal2 = randi_range(1, 10)
+	var tegn = "+"
+	var resultat = tal1 + tal2
+
+	if randi() % 2 == 0:
 		tegn = "-"
+		tal1 = randi_range(2, 10)
+		tal2 = randi_range(1, tal1 - 1)
 		resultat = tal1 - tal2
+
+
+	var wrong_answers = range(1, 21)
+	wrong_answers.erase(resultat)
+	wrong_answers.shuffle()
+
+	right_button = randi() % buttons.size()
+	for i in buttons.size():
+		buttons[i].text = str(wrong_answers[i])
+	buttons[right_button].text = str(resultat)
+
+	$Panel/Mat.text = "%d %s %d" % [tal1, tegn, tal2]
+	set_buttons_disabled(false)
+
+
+func set_buttons_disabled(disabled: bool):
+	for button in buttons:
+		button.disabled = disabled
+
+
+func pressed(option: int):
+	set_buttons_disabled(true)
+	
+	for b in buttons:
+		b.text = ""
+	
+	if option == right_button:
+		on_right_cookie()
 	else:
-		tegn = "+"
-		resultat = tal1 + tal2
-	#print(tal1 + tal2, " ", tal1 - tal2)
-	if tal1 + tal2 <= 0 or tal1 - tal2 <= 0:
-		return
+		on_wrong_cookie()
 	
-	var regnestykke = str(tal1) + " " + tegn + " " + str(tal2)
-
-	$Mat.text = regnestykke
+	update_ui()
+	await get_tree().create_timer(2.0).timeout
 	
-	for c in buttons.size():
-		buttons[c].text = str(randi() % 20 + 1)
-		
-	buttons[rightButton].text = str(resultat)
-	
-	
-	print(regnestykke)
-	print(resultat)
-	hasExecuted = true
-
-
-func _on_texture_button_pressed() -> void:
-	_pressed(0)
-
-
-func _on_texture_button_2_pressed() -> void:
-	_pressed(1)
-
-
-func _on_texture_button_3_pressed() -> void:
-	_pressed(2)
-
-func _pressed(option : int):
-	hasExecuted = false
-	if option == rightButton:
-		_on_right_cookie()
+	if score >= total_score:
+		end_game("Du vandt!!")
+	elif lives <= 0:
+		end_game("Du tabte!")
 	else:
-		_on_wrong_cookie()
-	await get_tree().create_timer(2).timeout
+		new_question()
+
+
+func on_wrong_cookie():
+	$Panel/Mat.text = "Forkert valg!"
+	lives -= 1
+
+
+func on_right_cookie():
+	$Panel/Mat.text = "Rigtigt valg!"
+	score += 1
+
+
+func end_game(message: String):
+	$Panel/Mat.text = message
+	await get_tree().create_timer(5.0).timeout
+	get_tree().reload_current_scene()
+
+
+func _on_button_pressed() -> void:
+	pressed(0)
+
+
+func _on_button_2_pressed() -> void:
+	pressed(1)
+
+
+func _on_button_3_pressed() -> void:
+	pressed(2)

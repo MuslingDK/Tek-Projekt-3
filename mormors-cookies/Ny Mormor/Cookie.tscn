@@ -1,23 +1,27 @@
 [gd_scene format=3 uid="uid://clmimts7bhgsl"]
 
-[ext_resource type="Texture2D" uid="uid://c5uon224hxxkt" path="res://Textures/KasperCookie.png" id="1_7gt2p"]
+[ext_resource type="Texture2D" uid="uid://d1c60hmugusao" path="res://Textures/Cookie.png" id="1_tayte"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_a6x2w"]
-font_size = 50
-font_color = Color(0.4180753, 0.5379454, 0.9929734, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a6x2w"]
+texture = ExtResource("1_tayte")
 
-[node name="TextureButton" type="TextureButton" unique_id=588945386]
-offset_right = 40.0
-offset_bottom = 40.0
-texture_normal = ExtResource("1_7gt2p")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lwt2k"]
+texture = ExtResource("1_tayte")
 
-[node name="Label" type="Label" parent="." unique_id=894517678]
-top_level = true
-layout_mode = 0
-offset_left = 67.0
-offset_top = 77.0
-offset_right = 144.0
-offset_bottom = 161.0
-label_settings = SubResource("LabelSettings_a6x2w")
-horizontal_alignment = 1
-vertical_alignment = 1
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uopfm"]
+texture = ExtResource("1_tayte")
+
+[node name="Button" type="Button" unique_id=355322533]
+offset_right = 192.0
+offset_bottom = 192.0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_type_variation = &"FlatButton"
+theme_override_colors/font_color = Color(0.8224491, 0.8159389, 0.81506866, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxTexture_a6x2w")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lwt2k")
+theme_override_styles/hover = SubResource("StyleBoxTexture_uopfm")
+clip_text = true

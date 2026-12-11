@@ -2,12 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://clmimts7bhgsl" path="res://Ny Mormor/Cookie.tscn" id="1_4dnae"]
 [ext_resource type="Script" uid="uid://moyqsdj7j7wc" path="res://Ny Mormor/main.gd" id="1_b50wp"]
+[ext_resource type="Texture2D" uid="uid://b648lqxisxwug" path="res://Textures/Kitchen background.png" id="2_b8y2s"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_a6x2w"]
 font_size = 30
 
 [sub_resource type="LabelSettings" id="LabelSettings_pnlwv"]
-font_size = 24
+font_size = 30
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pnlwv"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_uopfm"]
 font_size = 40
@@ -15,21 +18,32 @@ font_size = 40
 [node name="CanvasLayer" type="CanvasLayer" unique_id=246357167]
 script = ExtResource("1_b50wp")
 
+[node name="KitchenBackground" type="Sprite2D" parent="." unique_id=408286353]
+position = Vector2(640.5, 361.53125)
+scale = Vector2(1.0658333, 1.0621296)
+texture = ExtResource("2_b8y2s")
+
 [node name="Cookies" type="Label" parent="." unique_id=1889764229]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -306.0
-offset_top = -247.0
-offset_right = -15.0
-offset_bottom = -205.0
+offset_left = -375.0
+offset_top = -240.0
+offset_right = -119.0
+offset_bottom = -198.0
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_a6x2w")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Cookies" unique_id=847165109]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 40.0
 
 [node name="Lives" type="Label" parent="." unique_id=1809653888]
 anchors_preset = 8
@@ -37,117 +51,73 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 46.0
-offset_top = -243.0
-offset_right = 352.0
-offset_bottom = -202.0
+offset_left = 128.0
+offset_top = -240.0
+offset_right = 384.0
+offset_bottom = -200.0
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_pnlwv")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Mat" type="Label" parent="." unique_id=391780703]
+[node name="Panel" type="Panel" parent="Lives" unique_id=694042408]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="." unique_id=478084768]
+material = SubResource("CanvasItemMaterial_pnlwv")
+offset_left = 512.0
+offset_top = 270.0
+offset_right = 768.0
+offset_bottom = 330.0
+
+[node name="Mat" type="Label" parent="Panel" unique_id=391780703]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -154.0
-offset_top = -90.0
-offset_right = 154.0
-offset_bottom = -35.0
+offset_left = -128.0
+offset_top = -30.0
+offset_right = 128.0
+offset_bottom = 30.0
 grow_horizontal = 2
 grow_vertical = 2
 label_settings = SubResource("LabelSettings_uopfm")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextureButton" parent="." unique_id=588945386 instance=ExtResource("1_4dnae")]
+[node name="Button" parent="." unique_id=355322533 instance=ExtResource("1_4dnae")]
+offset_left = 128.0
+offset_top = 416.0
+offset_right = 320.0
+offset_bottom = 608.0
+
+[node name="Button2" parent="." unique_id=168564155 instance=ExtResource("1_4dnae")]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -482.0
-offset_top = -17.0
-offset_right = -250.0
-offset_bottom = 232.0
+offset_left = -96.0
+offset_top = 56.0
+offset_right = 96.0
+offset_bottom = 248.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.9892891, 1)
+size_flags_vertical = 0
 
-[node name="Label" parent="TextureButton" index="0" unique_id=894517678]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -407.0
-offset_top = 54.0
-offset_right = -330.0
-offset_bottom = 138.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Button3" parent="." unique_id=2046073362 instance=ExtResource("1_4dnae")]
+offset_left = 960.0
+offset_top = 416.0
+offset_right = 1152.0
+offset_bottom = 608.0
 
-[node name="TextureButton2" parent="." unique_id=445708621 instance=ExtResource("1_4dnae")]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -102.0
-offset_top = -17.0
-offset_right = 130.0
-offset_bottom = 232.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" parent="TextureButton2" index="0" unique_id=894517678]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -41.0
-offset_top = 69.0
-offset_right = 36.0
-offset_bottom = 153.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureButton3" parent="." unique_id=1156943741 instance=ExtResource("1_4dnae")]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 289.0
-offset_top = -8.0
-offset_right = 521.0
-offset_bottom = 241.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" parent="TextureButton3" index="0" unique_id=894517678]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 365.0
-offset_top = 74.0
-offset_right = 442.0
-offset_bottom = 158.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
-[connection signal="pressed" from="TextureButton2" to="." method="_on_texture_button_2_pressed"]
-[connection signal="pressed" from="TextureButton3" to="." method="_on_texture_button_3_pressed"]
-
-[editable path="TextureButton"]
-[editable path="TextureButton2"]
-[editable path="TextureButton3"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]
