@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://dqx2kg6ug16hy"]
+
+[ext_resource type="Script" uid="uid://de8b2dvfdienw" path="res://Postspil/postspil.gd" id="1_j3oyf"]
+[ext_resource type="Script" uid="uid://cih41o7j23t6e" path="res://Postspil/canvasArea.gd" id="2_1qk3s"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_j3oyf"]
+font_size = 32
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j3oyf"]
+size = Vector2(1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1qk3s"]
+size = Vector2(1, 1)
+
+[node name="Node2D" type="Node2D" unique_id=1971107489]
+script = ExtResource("1_j3oyf")
+sentences = Array[String](["Thou%shall%not%pass"])
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=754688994]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=857986639]
+
+[node name="PopUp" type="Panel" parent="CanvasLayer" unique_id=1838026379]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -368.625
+offset_top = -201.0
+offset_right = 368.625
+offset_bottom = 201.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/PopUp" unique_id=902795490]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -282.0
+offset_top = -110.0
+offset_right = 282.0
+offset_bottom = -49.0
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_j3oyf")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel" type="Panel" parent="CanvasLayer/PopUp/Label" unique_id=1718058461]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Strips" type="HFlowContainer" parent="CanvasLayer/PopUp/Label" unique_id=898271794]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+last_wrap_alignment = 2
+
+[node name="Area2D" type="Area2D" parent="CanvasLayer/PopUp/Label/Strips" unique_id=714373337 groups=["StripContainer"]]
+script = ExtResource("2_1qk3s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/PopUp/Label/Strips/Area2D" unique_id=997327351]
+shape = SubResource("RectangleShape2D_j3oyf")
+
+[node name="StripContainer" type="HFlowContainer" parent="CanvasLayer/PopUp" unique_id=450039232]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.625
+offset_top = -150.0
+offset_right = -22.625
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="Area2D" type="Area2D" parent="CanvasLayer/PopUp/StripContainer" unique_id=2071439887 groups=["StripContainer"]]
+script = ExtResource("2_1qk3s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/PopUp/StripContainer/Area2D" unique_id=1867358776]
+shape = SubResource("RectangleShape2D_1qk3s")

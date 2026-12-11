@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://xlibnpft1pm1"]
+
+[ext_resource type="Script" uid="uid://dqvutehof2xfc" path="res://Postspil/sentence_strip.gd" id="1_wugjv"]
+[ext_resource type="Script" uid="uid://cih41o7j23t6e" path="res://Postspil/canvasArea.gd" id="2_rk7fr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wugjv"]
+font_size = 32
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4866p"]
+size = Vector2(1, 1)
+
+[node name="Label" type="Label" unique_id=344444152]
+self_modulate = Color(1, 1, 1, 0)
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_wugjv")
+
+[node name="SentenceStrip" type="Button" parent="." unique_id=1842062564]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+script = ExtResource("1_wugjv")
+
+[node name="Area2D" type="Area2D" parent="SentenceStrip" unique_id=1597056134]
+script = ExtResource("2_rk7fr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SentenceStrip/Area2D" unique_id=1303581345]
+shape = SubResource("RectangleShape2D_4866p")
+
+[connection signal="button_down" from="SentenceStrip" to="SentenceStrip" method="_on_button_down"]
+[connection signal="button_up" from="SentenceStrip" to="SentenceStrip" method="_on_button_up"]
+[connection signal="area_entered" from="SentenceStrip/Area2D" to="SentenceStrip" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="SentenceStrip/Area2D" to="SentenceStrip" method="_on_area_2d_area_exited"]
